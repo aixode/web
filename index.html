@@ -236,6 +236,22 @@ section{scroll-margin-top:calc(80px + var(--ah,44px));}
 .t-card{display:flex;flex-direction:column;justify-content:space-between;gap:22px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px;}
 .stars{color:var(--orange-text);font-size:13px;letter-spacing:2px;margin-bottom:12px;}
 .t-card p{font-size:15px;color:rgba(var(--fg-rgb),0.8);line-height:1.65;}
+.hero-photo{position:absolute;inset:4% 0;border-radius:var(--radius-lg);background-size:cover;background-position:center;z-index:0;overflow:hidden;}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.5));}
+.life-tabs{display:flex;gap:28px;border-bottom:1px solid var(--border);margin:8px 0 24px;}
+.life-tab{background:none;border:0;padding:12px 0;font-family:'Figtree',sans-serif;font-size:16px;font-weight:600;color:var(--text-muted);border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer;}
+.life-tab.active{color:rgba(var(--fg-rgb),1);border-bottom-color:var(--orange-text);}
+.life-panel{display:none;position:relative;min-height:480px;border-radius:var(--radius-lg);overflow:hidden;background-size:cover;background-position:center;}
+.life-panel.active{display:flex;align-items:flex-end;}
+.life-panel::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 25%,rgba(0,0,0,.8));}
+.life-copy{position:relative;padding:44px;max-width:640px;color:#fff;}
+.life-copy h3{font-family:'Figtree',sans-serif;font-size:clamp(30px,3.6vw,46px);font-weight:800;letter-spacing:-1px;line-height:1.05;margin-bottom:14px;}
+.life-copy p{font-size:17px;line-height:1.6;color:rgba(255,255,255,.86);}
+.life-stats{display:flex;gap:40px;margin-top:24px;}
+.life-stats b{display:block;font-family:'Figtree',sans-serif;font-size:30px;font-weight:800;}
+.life-stats span{font-size:13px;color:rgba(255,255,255,.72);}
+@media (max-width:600px){.life-panel{min-height:540px;}.life-copy{padding:26px;}.life-tabs{gap:18px;}.life-stats{gap:24px;}}
+
 
 /* Mission + numbers */
 .mission{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
@@ -664,7 +680,7 @@ footer{border-top:1px solid var(--border);padding:80px 0 36px;background:var(--b
     </div>
 
     <div class="hero-phones" aria-hidden="true">
-      <div class="glow"></div>
+      <div class="hero-photo" style="background-image:url('https://images.unsplash.com/photo-1533777419517-3e4017e2e15a?auto=format&fit=crop&w=1600&q=70')"></div>
       <div class="device side left"><img src="/assets/app/stats-week.webp" alt="" loading="eager" width="600" height="1201"></div>
       <div class="device main"><img src="/assets/app/today.webp" alt="" loading="eager" width="600" height="1300"></div>
       <div class="device side right"><img src="/assets/app/block-apps.webp" alt="" loading="eager" width="600" height="1300"></div>
@@ -775,32 +791,40 @@ footer{border-top:1px solid var(--border);padding:80px 0 36px;background:var(--b
 <section class="section" id="who-its-for">
   <div class="wrap">
     <div class="section-head reveal">
-      <span class="eyebrow">Who it's for</span>
-      <h2 class="h2">Made for you, and the people you love.</h2>
+      <span class="eyebrow">Live more</span>
+      <h2 class="h2">What you get back.</h2>
+      <p class="lead">Screen time isn't just minutes. It's evenings, conversations and sleep. Here's what that time can become.</p>
     </div>
-    <div class="audience">
-      <div class="aud-card reveal">
-        <div class="aud-icon"><i class="ph-bold ph-user"></i></div>
-        <h3>For you</h3>
-        <p>Take back your evenings and your focus. Set your own daily goal and see your progress week by week.</p>
-        <ul class="checks">
-          <li><i class="ph-bold ph-check"></i> A daily screen-time goal that fits you</li>
-          <li><i class="ph-bold ph-check"></i> Automatic app blocking when you hit it</li>
-          <li><i class="ph-bold ph-check"></i> Streaks and week, month and year insights</li>
-        </ul>
+    <div class="life reveal">
+      <div class="life-tabs" role="tablist">
+        <button class="life-tab active" role="tab" data-life="you">For you</button>
+        <button class="life-tab" role="tab" data-life="couples">For couples</button>
+        <button class="life-tab" role="tab" data-life="families">For families</button>
       </div>
-      <div class="aud-card reveal">
-        <div class="aud-icon"><i class="ph-bold ph-users-three"></i></div>
-        <h3>For families</h3>
-        <p>Build healthier habits together. Find a rhythm that works after school and in the evening, and swap screen time for time together.</p>
-        <ul class="checks">
-          <li><i class="ph-bold ph-check"></i> Lead by example with your own daily goal</li>
-          <li><i class="ph-bold ph-check"></i> Reminders for quality time with loved ones</li>
-          <li><i class="ph-bold ph-check"></i> More presence at home</li>
-        </ul>
+      <div class="life-panel active" id="life-you" role="tabpanel" style="background-image:url('https://images.unsplash.com/photo-1630343710506-89f8b9f21d31?auto=format&fit=crop&w=1600&q=70')">
+        <div class="life-copy">
+          <h3>Your evenings back.</h3>
+          <p>Read the book. Go for the walk. Get to bed on time. Aixode helps you notice the habit, so you can choose what to do with your time.</p>
+          <div class="life-stats"><div><b>1 hour a day</b><span>less on your phone</span></div><div><b>= 15 days a year</b><span>1 hour × 365 days</span></div></div>
+        </div>
+      </div>
+      <div class="life-panel" id="life-couples" role="tabpanel" style="background-image:url('https://images.unsplash.com/photo-1655759738595-418970010986?auto=format&fit=crop&w=1600&q=70')">
+        <div class="life-copy">
+          <h3>Be present together.</h3>
+          <p>Fewer half-conversations over a screen. More evenings where you are both really there.</p>
+        </div>
+      </div>
+      <div class="life-panel" id="life-families" role="tabpanel" style="background-image:url('https://images.unsplash.com/photo-1578496780896-7081cc23c111?auto=format&fit=crop&w=1600&q=70')">
+        <div class="life-copy">
+          <h3>Dinner without phones.</h3>
+          <p>Lead by example with your own daily goal, and set reminders for the moments that matter: family meals, bedtime and time together.</p>
+        </div>
       </div>
     </div>
   </div>
+  <script>
+  document.querySelectorAll('.life-tab').forEach(function(t){t.addEventListener('click',function(){document.querySelectorAll('.life-tab').forEach(function(x){x.classList.toggle('active',x===t)});document.querySelectorAll('.life-panel').forEach(function(p){p.classList.toggle('active',p.id==='life-'+t.dataset.life)});});});
+  </script>
 </section>
 
 <!-- PROOF -->
