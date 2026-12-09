@@ -232,10 +232,27 @@ section{scroll-margin-top:calc(80px + var(--ah,44px));}
 .avatar{width:40px;height:40px;border-radius:50%;background:var(--orange-dim);border:1px solid var(--orange-line);color:var(--orange-text);display:flex;align-items:center;justify-content:center;font-family:'Figtree',sans-serif;font-weight:700;font-size:14px;flex-shrink:0;}
 .person b{display:block;font-family:'Figtree',sans-serif;font-size:15px;}
 .person small{font-size:13px;color:var(--text-muted);}
-.t-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+.t-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
 .t-card{display:flex;flex-direction:column;justify-content:space-between;gap:22px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:26px;}
 .stars{color:var(--orange-text);font-size:13px;letter-spacing:2px;margin-bottom:12px;}
 .t-card p{font-size:15px;color:rgba(var(--fg-rgb),0.8);line-height:1.65;}
+.hero-photo{position:absolute;inset:0;border-radius:var(--radius-lg);background-size:cover;background-position:center;z-index:0;overflow:hidden;}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 60%,rgba(0,0,0,.25));}
+@media (max-width:900px){.hero-phones{min-height:340px;}}
+.life-tabs{display:flex;gap:28px;border-bottom:1px solid var(--border);margin:8px 0 24px;}
+.life-tab{background:none;border:0;padding:12px 0;font-family:'Figtree',sans-serif;font-size:16px;font-weight:600;color:var(--text-muted);border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer;}
+.life-tab.active{color:rgba(var(--fg-rgb),1);border-bottom-color:var(--orange-text);}
+.life-panel{display:none;position:relative;min-height:600px;border-radius:var(--radius-lg);overflow:hidden;background-size:cover;background-position:center;}
+.life-panel.active{display:flex;align-items:flex-end;}
+.life-panel::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 25%,rgba(0,0,0,.8));}
+.life-copy{position:relative;padding:44px;max-width:640px;color:#fff;}
+.life-copy h3{font-family:'Figtree',sans-serif;font-size:clamp(30px,3.6vw,46px);font-weight:800;letter-spacing:-1px;line-height:1.05;margin-bottom:14px;}
+.life-copy p{font-size:17px;line-height:1.6;color:rgba(255,255,255,.86);}
+.life-stats{display:flex;gap:40px;margin-top:24px;}
+.life-stats b{display:block;font-family:'Figtree',sans-serif;font-size:30px;font-weight:800;}
+.life-stats span{font-size:13px;color:rgba(255,255,255,.72);}
+@media (max-width:600px){.life-panel{min-height:540px;}.life-copy{padding:26px;}.life-tabs{gap:18px;}.life-stats{gap:24px;}}
+
 
 /* Mission + numbers */
 .mission{background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
@@ -664,18 +681,96 @@ footer{border-top:1px solid var(--border);padding:80px 0 36px;background:var(--b
     </div>
 
     <div class="hero-phones" aria-hidden="true">
-      <div class="glow"></div>
-      <div class="device side left"><img src="/assets/app/stats-week.webp" alt="" loading="eager" width="600" height="1201"></div>
-      <div class="device main"><img src="/assets/app/today.webp" alt="" loading="eager" width="600" height="1300"></div>
-      <div class="device side right"><img src="/assets/app/block-apps.webp" alt="" loading="eager" width="600" height="1300"></div>
+      <div class="hero-photo" style="background-position:center 35%;background-image:url('/assets/life/hero-family.webp')"></div>
     </div>
   </div>
 </section>
 
-<!-- POSITIONING -->
-<section class="statement">
+<!-- LIVE MORE -->
+<section class="section" id="who-its-for">
   <div class="wrap">
-    <p class="reveal">Aixode gives you the clarity and gentle structure to spend <strong>less time on your phone</strong>, and <strong>more time on what matters.</strong></p>
+    <div class="section-head reveal">
+      <span class="eyebrow">Live more</span>
+      <h2 class="h2">What you get back.</h2>
+      <p class="lead">Screen time isn't just minutes. It's evenings, conversations and sleep. Here's what that time can become.</p>
+    </div>
+    <div class="life reveal">
+      <div class="life-tabs" role="tablist">
+        <button class="life-tab active" role="tab" data-life="you">For you</button>
+        <button class="life-tab" role="tab" data-life="couples">For couples</button>
+        <button class="life-tab" role="tab" data-life="families">For families</button>
+      </div>
+      <div class="life-panel active" id="life-you" role="tabpanel" style="background-image:url('/assets/life/life-you.webp')">
+        <div class="life-copy">
+          <h3>Your evenings back.</h3>
+          <p>Read the book. Go for the walk. Get to bed on time. Aixode helps you notice the habit, so you can choose what to do with your time.</p>
+          <div class="life-stats"><div><b>1 hour a day</b><span>less on your phone</span></div><div><b>= 15 days a year</b><span>1 hour × 365 days</span></div></div>
+        </div>
+      </div>
+      <div class="life-panel" id="life-couples" role="tabpanel" style="background-image:url('/assets/life/life-couples.webp')">
+        <div class="life-copy">
+          <h3>Be present together.</h3>
+          <p>Fewer half-conversations over a screen. More evenings where you are both really there.</p>
+        </div>
+      </div>
+      <div class="life-panel" id="life-families" role="tabpanel" style="background-position:center 40%;background-image:url('/assets/life/life-families.webp')">
+        <div class="life-copy">
+          <h3>More time together.</h3>
+          <p>Play, meals, bedtime stories. Lead by example with your own daily goal, and be there for the moments that matter.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+  document.querySelectorAll('.life-tab').forEach(function(t){t.addEventListener('click',function(){document.querySelectorAll('.life-tab').forEach(function(x){x.classList.toggle('active',x===t)});document.querySelectorAll('.life-panel').forEach(function(p){p.classList.toggle('active',p.id==='life-'+t.dataset.life)});});});
+  </script>
+</section>
+
+<!-- PROOF -->
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">From our testers</span>
+      <h2 class="h2">Don't take our word for it.<br>Here's what our testers say.</h2>
+    </div>
+    <div class="featured reveal">
+      <div class="mark" aria-hidden="true">“</div>
+      <div>
+        <blockquote>Aixode has made me more aware of which apps steal the most time in my day. After just one week, I've already cut my screen time by about an hour a day!</blockquote>
+        <div class="person"><span class="avatar">G</span><span><b>Glenn, 22</b></span></div>
+      </div>
+    </div>
+    <div class="t-grid">
+      <div class="t-card reveal">
+        <div><p>“After testing Aixode, I've become more aware of how I use my phone and how often I pick it up. It makes me think twice about whether I need my phone, instead of just doing it on autopilot. I already notice that I spend less time on it.”</p></div>
+        <div class="person"><span class="avatar">L</span><span><b>Lydia, 33</b></span></div>
+      </div>
+      <div class="t-card reveal">
+        <div><p>“I've used Aixode for five days, but I already notice that I sleep better and have more energy and time for things that enrich my life.”</p></div>
+        <div class="person"><span class="avatar">A</span><span><b>Agnes, 30</b></span></div>
+      </div>
+      <div class="t-card reveal">
+        <div><p>“The app worked best after school when the kids were done. We all used less screen time, and it made it easier to be more present together as a family.”</p></div>
+        <div class="person"><span class="avatar">S</span><span><b>Sara, 32</b><small>Mother of three</small></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section how" id="how-it-works">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="eyebrow">How it works</span>
+      <h2 class="h2">Simple to start.<br>Easy to keep.</h2>
+      <p class="lead">Four steps to a healthier relationship with your phone.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><span class="step-num">1</span><h3>Set your goals</h3><p>Tell Aixode how much screen time you want each day. It adapts to you, not the other way around.</p></div>
+      <div class="step reveal"><span class="step-num">2</span><h3>Aixode guides you</h3><p>Aixode blocks your chosen apps when you hit your goal. No willpower required.</p></div>
+      <div class="step reveal"><span class="step-num">3</span><h3>Set reminders for what matters</h3><p>Create your own reminders for what matters to you, like family meals or quality time with the people you love.</p></div>
+      <div class="step reveal"><span class="step-num">4</span><h3>Step by step to freedom</h3><p>Track your streak and weekly progress, and watch your phone lose its grip.</p></div>
+    </div>
   </div>
 </section>
 
@@ -694,7 +789,6 @@ footer{border-top:1px solid var(--border);padding:80px 0 36px;background:var(--b
         <span class="eyebrow">Daily goal</span>
         <h3>Set a goal that fits your life.</h3>
         <p>Choose how much screen time you want each day. Aixode shows your progress in real time, together with your pickups and average session length.</p>
-        <div class="quote"><q>Easier to keep structure and save time in everyday life.</q><cite>Sara S.</cite></div>
         <a href="#how-it-works" class="text-link">See how it works <i class="ph-bold ph-arrow-right"></i></a>
       </div>
       <div class="visual" aria-hidden="true">
@@ -721,7 +815,6 @@ footer{border-top:1px solid var(--border);padding:80px 0 36px;background:var(--b
         <span class="eyebrow">Insights</span>
         <h3>See exactly where your time goes.</h3>
         <p>A daily breakdown by category, your best day, your streak and your daily average, with week, month and year views to spot your patterns.</p>
-        <div class="quote"><q>The weekly graph is the most useful feature.</q><cite>Beta tester</cite></div>
         <a href="#how-it-works" class="text-link">See how it works <i class="ph-bold ph-arrow-right"></i></a>
       </div>
       <div class="visual duo" aria-hidden="true">
@@ -736,106 +829,10 @@ footer{border-top:1px solid var(--border);padding:80px 0 36px;background:var(--b
         <span class="eyebrow">Reminders</span>
         <h3>Make room for what matters.</h3>
         <p>Create your own reminders for whatever matters to you, like family meals, bedtime or quality time together. Choose the time and the days, and Aixode gives you a gentle nudge.</p>
-        <div class="quote"><q>Made it easier to be more present together as a family.</q><cite>Sara S.</cite></div>
         <a href="#how-it-works" class="text-link">See how it works <i class="ph-bold ph-arrow-right"></i></a>
       </div>
       <div class="visual" aria-hidden="true">
         <div class="device"><img src="/assets/app/reminders.webp" alt="" loading="lazy" width="600" height="1300"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- COMING SOON TEASER -->
-<section class="soon-teaser">
-  <div class="wrap">
-    <a class="teaser reveal" href="/coming-soon">
-      <span class="teaser-icon"><i class="ph-bold ph-rocket-launch"></i></span>
-      <span class="teaser-text"><b>More is on the way.</b> AI coaching, focus modes, family management and more.</span>
-      <span class="text-link">See what's next <i class="ph-bold ph-arrow-right"></i></span>
-    </a>
-  </div>
-</section>
-
-<!-- HOW IT WORKS -->
-<section class="section how" id="how-it-works">
-  <div class="wrap">
-    <div class="section-head center reveal">
-      <span class="eyebrow">How it works</span>
-      <h2 class="h2">Simple to start.<br>Hard to put down.</h2>
-      <p class="lead">Four steps to a healthier relationship with your phone.</p>
-    </div>
-    <div class="steps">
-      <div class="step reveal"><span class="step-num">1</span><h3>Set your goals</h3><p>Tell Aixode how much screen time you want each day. It adapts to you, not the other way around.</p></div>
-      <div class="step reveal"><span class="step-num">2</span><h3>Aixode guides you</h3><p>Aixode blocks your chosen apps when you hit your goal. No willpower required.</p></div>
-      <div class="step reveal"><span class="step-num">3</span><h3>Set reminders for what matters</h3><p>Create your own reminders for what matters to you, like family meals or quality time with the people you love.</p></div>
-      <div class="step reveal"><span class="step-num">4</span><h3>Step by step to freedom</h3><p>Track your streak and weekly progress, and watch your phone lose its grip.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- WHO IT'S FOR -->
-<section class="section" id="who-its-for">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">Who it's for</span>
-      <h2 class="h2">Made for you, and the people you love.</h2>
-    </div>
-    <div class="audience">
-      <div class="aud-card reveal">
-        <div class="aud-icon"><i class="ph-bold ph-user"></i></div>
-        <h3>For you</h3>
-        <p>Take back your evenings and your focus. Set your own daily goal and see your progress week by week.</p>
-        <ul class="checks">
-          <li><i class="ph-bold ph-check"></i> A daily screen-time goal that fits you</li>
-          <li><i class="ph-bold ph-check"></i> Automatic app blocking when you hit it</li>
-          <li><i class="ph-bold ph-check"></i> Streaks and week, month and year insights</li>
-        </ul>
-      </div>
-      <div class="aud-card reveal">
-        <div class="aud-icon"><i class="ph-bold ph-users-three"></i></div>
-        <h3>For families</h3>
-        <p>Build healthier habits together. Find a rhythm that works after school and in the evening, and swap screen time for time together.</p>
-        <ul class="checks">
-          <li><i class="ph-bold ph-check"></i> Lead by example with your own daily goal</li>
-          <li><i class="ph-bold ph-check"></i> Reminders for quality time with loved ones</li>
-          <li><i class="ph-bold ph-check"></i> More presence at home</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PROOF -->
-<section class="section" style="padding-top:0">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <span class="eyebrow">From our early users</span>
-      <h2 class="h2">What people are saying.</h2>
-    </div>
-    <div class="featured reveal">
-      <div class="mark" aria-hidden="true">“</div>
-      <div>
-        <blockquote>The app worked best after school when the kids were done. We all used less screen time and it made it easier to be more present together as a family.</blockquote>
-        <div class="person"><span class="avatar">S</span><span><b>Sara S.</b><small>Mother of three</small></span></div>
-      </div>
-    </div>
-    <div class="t-grid">
-      <div class="t-card reveal">
-        <div><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>“It's surprising how aware I've become of my screen use. Easier to keep structure, save time and get a better overview of daily life.”</p></div>
-        <div class="person"><span class="avatar">S</span><span><b>Swana M.</b></span></div>
-      </div>
-      <div class="t-card reveal">
-        <div><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>“The app helped me see my screen use clearly for the first time, especially before bedtime. It gave me better balance in my day.”</p></div>
-        <div class="person"><span class="avatar">M</span><span><b>Maria B.</b></span></div>
-      </div>
-      <div class="t-card reveal">
-        <div><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>“The weekly graph overview is the most useful part. I finally have a real picture of how I spend my time across the entire week.”</p></div>
-        <div class="person"><span class="avatar">B</span><span><b>Beta tester</b></span></div>
-      </div>
-      <div class="t-card reveal">
-        <div><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><p>“I really recommend Aixode! The awareness it creates about your own habits is genuinely powerful.”</p></div>
-        <div class="person"><span class="avatar">H</span><span><b>Hekima S.</b></span></div>
       </div>
     </div>
   </div>
@@ -860,20 +857,14 @@ footer{border-top:1px solid var(--border);padding:80px 0 36px;background:var(--b
   </div>
 </section>
 
-<!-- MISSION + NUMBERS -->
-<section class="section mission">
-  <div class="wrap mission-grid">
-    <div class="reveal">
-      <span class="eyebrow">Our mission</span>
-      <h2>Technology should serve life, <span>not the other way around.</span></h2>
-      <p class="lead">We help people build a well-balanced relationship with technology, so attention stays on the moments that truly matter.</p>
-      <a href="/mission" class="text-link">Read our mission &amp; vision <i class="ph-bold ph-arrow-right"></i></a>
-    </div>
-    <div class="numbers">
-      <div class="num-card reveal"><b>21 yrs</b><span>of screen time projected over the lifetime of a child born in 2025<sup><a href="#sources">1</a></sup></span></div>
-      <div class="num-card reveal"><b>6h 38m</b><span>the average adult internet user spends online every day<sup><a href="#sources">2</a></sup></span></div>
-      <p class="sources" id="sources">Sources: <sup>1</sup> <a href="https://eyesafe.com/lifetimeofscreentime/" target="_blank" rel="noopener">Eyesafe, "21 Years on Screens" (2025)</a>. <sup>2</sup> <a href="https://datareportal.com/reports/digital-2025-sub-section-ever-more-connected" target="_blank" rel="noopener">DataReportal, Digital 2025 (GWI data)</a>.</p>
-    </div>
+<!-- COMING SOON TEASER -->
+<section class="soon-teaser">
+  <div class="wrap">
+    <a class="teaser reveal" href="/coming-soon">
+      <span class="teaser-icon"><i class="ph-bold ph-rocket-launch"></i></span>
+      <span class="teaser-text"><b>More is on the way.</b> AI coaching, focus modes, family management and more.</span>
+      <span class="text-link">See what's next <i class="ph-bold ph-arrow-right"></i></span>
+    </a>
   </div>
 </section>
 
