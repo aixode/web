@@ -251,7 +251,7 @@ section{scroll-margin-top:calc(80px + var(--ah,44px));}
 .life-stats{display:flex;gap:40px;margin-top:24px;}
 .life-stats b{display:block;font-family:'Figtree',sans-serif;font-size:30px;font-weight:800;}
 .life-stats span{font-size:13px;color:rgba(255,255,255,.72);}
-@media (max-width:600px){.life-panel{min-height:540px;}.life-copy{padding:26px;}.life-tabs{gap:18px;}.life-stats{gap:24px;}}
+@media (max-width:600px){.life-panel{min-height:0;padding-top:62%;background-color:#111216;background-size:100% auto;background-position:center top !important;background-repeat:no-repeat;}.life-panel::before{background:linear-gradient(180deg,rgba(17,18,22,0) calc(62vw - 90px),#111216 calc(62vw - 26px));}.life-copy{padding:20px 22px 26px;}.life-tabs{gap:18px;}.life-stats{gap:20px;}.life-stats b{font-size:22px;white-space:nowrap;}}
 
 
 /* Mission + numbers */
