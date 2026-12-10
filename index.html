@@ -27,11 +27,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Aixode - Free screen time app for iPhone &amp; Android</title>
   <meta name="apple-itunes-app" content="app-id=6759220870">
-  <meta name="description" content="Aixode gives you the freedom to spend your time on what matters to you. For yourself, and for the people you love. Free on iOS and Android.">
+  <meta name="description" content="Aixode is a free screen time app for iPhone and Android. Set a daily goal, block the apps you choose and get more time for what matters, for yourself and the people you love.">
   <link rel="canonical" href="https://www.aixode.com/">
 
   <meta property="og:title" content="Aixode - Free screen time app for iPhone &amp; Android">
-  <meta property="og:description" content="Aixode gives you the freedom to spend your time on what matters to you. For yourself, and for the people you love.">
+  <meta property="og:description" content="Free screen time app for iPhone &amp; Android. Screen less. Live more.">
   <meta property="og:url" content="https://www.aixode.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Aixode">
@@ -43,7 +43,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://www.aixode.com/assets/og-image.jpg">
   <meta name="twitter:title" content="Aixode - Free screen time app for iPhone &amp; Android">
-  <meta name="twitter:description" content="Aixode gives you the freedom to spend your time on what matters to you. For yourself, and for the people you love.">
+  <meta name="twitter:description" content="Free screen time app for iPhone &amp; Android. Screen less. Live more.">
 
   <link rel="icon" type="image/png" sizes="512x512" href="/assets/favicon.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon.png">
@@ -239,6 +239,12 @@ section{scroll-margin-top:calc(80px + var(--ah,44px));}
 .hero-photo{position:absolute;inset:0;border-radius:var(--radius-lg);background-size:cover;background-position:center;z-index:0;overflow:hidden;}
 .hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 60%,rgba(0,0,0,.25));}
 @media (max-width:900px){.hero-phones{min-height:340px;}}
+.time-box{display:inline-flex;align-items:center;gap:28px;margin-top:28px;padding:24px 32px;background:linear-gradient(135deg,rgba(255,107,43,0.14),rgba(255,107,43,0.03) 70%);border:1px solid var(--orange-line);border-radius:var(--radius-lg);}
+.time-box b{display:block;font-family:'Figtree',sans-serif;font-size:clamp(24px,2.6vw,32px);font-weight:800;letter-spacing:-.6px;line-height:1.1;}
+.time-box b.accent{color:var(--orange-text);}
+.time-box span{display:block;margin-top:6px;font-size:13px;color:var(--text-muted);}
+.time-eq{font-family:'Figtree',sans-serif;font-size:32px;font-weight:300;color:var(--text-muted);}
+@media (max-width:600px){.time-box{display:flex;gap:16px;padding:20px;}.time-eq{font-size:24px;}}
 .life-tabs{display:flex;gap:28px;border-bottom:1px solid var(--border);margin:8px 0 24px;}
 .life-tab{background:none;border:0;padding:12px 0;font-family:'Figtree',sans-serif;font-size:16px;font-weight:600;color:var(--text-muted);border-bottom:2px solid transparent;margin-bottom:-1px;cursor:pointer;}
 .life-tab.active{color:rgba(var(--fg-rgb),1);border-bottom-color:var(--orange-text);}
@@ -667,7 +673,7 @@ footer{border-top:1px solid var(--border);padding:80px 0 36px;background:var(--b
   <div class="wrap hero-grid">
     <div>
       <h1 class="hero-title"><span class="line">Screen less.</span><span class="line accent">Live more.</span></h1>
-      <p class="hero-desc">Aixode gives you the freedom to spend your time on what matters to you. For yourself, and for the people you love.</p>
+      <p class="hero-desc">Aixode is a free screen time app for iPhone and Android. More time for what matters, for yourself and for the people you love.</p>
       <div class="hero-actions">
         <a href="#download" class="btn btn-primary"><i class="ph-bold ph-bell-ringing"></i> Get notified on launch</a>
         <a href="#how-it-works" class="btn btn-ghost">See how it works</a>
@@ -693,6 +699,11 @@ footer{border-top:1px solid var(--border);padding:80px 0 36px;background:var(--b
       <span class="eyebrow">Live more</span>
       <h2 class="h2">What you get back.</h2>
       <p class="lead">Screen time isn't just minutes. It's evenings, conversations and sleep. Here's what that time can become.</p>
+      <div class="time-box">
+        <div><b>1 hour a day</b><span>less on your phone</span></div>
+        <div class="time-eq" aria-hidden="true">=</div>
+        <div><b class="accent">15 days a year</b><span>1 hour × 365 days</span></div>
+      </div>
     </div>
     <div class="life reveal">
       <div class="life-tabs" role="tablist">
@@ -704,7 +715,6 @@ footer{border-top:1px solid var(--border);padding:80px 0 36px;background:var(--b
         <div class="life-copy">
           <h3>Your evenings back.</h3>
           <p>Read the book. Go for the walk. Get to bed on time. Aixode helps you notice the habit, so you can choose what to do with your time.</p>
-          <div class="life-stats"><div><b>1 hour a day</b><span>less on your phone</span></div><div><b>= 15 days a year</b><span>1 hour × 365 days</span></div></div>
         </div>
       </div>
       <div class="life-panel" id="life-couples" role="tabpanel" style="background-image:url('/assets/life/life-couples.webp')">
